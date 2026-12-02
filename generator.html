@@ -38,7 +38,7 @@ button{border:0;padding:12px 16px;border-radius:12px;font-family:inherit;font-we
   <label class="full">Business Name *<input id="name" placeholder="Royal Interiors"></label>
   <label class="full">Tagline<input id="tagline" placeholder="Designing Spaces, Crafting Dreams"></label>
   <label>City *<input id="city" placeholder="Jaipur"></label>
-  <label>Theme Color<input id="accent" type="color" value="#c8a165"></label>
+  <label>Theme Color<input id="accent" type="color" value="#b8883f"></label>
   <label>Mobile No *<input id="phone" inputmode="tel" placeholder="9876543210"></label>
   <label>WhatsApp No<input id="whatsapp" inputmode="tel" placeholder="9876543210"><div class="hint">Khali = mobile no hi use hoga</div></label>
   <label class="full">Email<input id="email" placeholder="hello@business.in"></label>
@@ -98,7 +98,7 @@ function data(withFiles){
   ['rating','reviewsCount','experience','projects'].forEach(function(k){if(o[k])o[k]=+o[k]});
   if(o.phone&&!o.whatsapp)o.whatsapp=o.phone;
   if(o.whatsapp){var w=o.whatsapp.replace(/\D/g,'');if(w.length===10)w='91'+w;o.whatsapp=w}
-  if(o.accent==='#c8a165')delete o.accent;
+  if(o.accent==='#b8883f')delete o.accent;
   var rv=$('reviews').value.trim();
   if(rv)o.reviews=rv.split('\n').filter(Boolean).map(function(l){var p=l.split('|');return{n:(p[0]||'').trim(),t:(p[1]||'').trim(),r:+(p[2]||5)}});
   if(withFiles)for(var k in files)o[k]=files[k];
