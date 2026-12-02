@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<title>Interior Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   ✏️  CLIENT KI DETAILS — sirf is CONFIG ko badlo
+   (ya generator.html se link banao — link ki details iske upar lag jati hain)
+   ===================================================================== */
+window.CONFIG = {
+  name: "Royal Interiors",
+  tagline: "Designing Spaces, Crafting Dreams",
+  city: "Jaipur",
+  phone: "9876543210",
+  whatsapp: "919876543210",
+  email: "hello@royalinteriors.in",
+  address: "2nd Floor, Shree Tower, C-Scheme, Jaipur, Rajasthan 302001",
+  hours: "Mon – Sat: 10:00 AM – 8:00 PM",
+  gmbLink: "https://g.page/r/your-google-business-link",
+  rating: 4.9,
+  reviewsCount: 236,
+  logo: "",
+  officePhoto: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
+  ownerPhoto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80",
+  ownerName: "Rahul Sharma",
+  ownerRole: "Founder & Principal Designer",
+  experience: 12,
+  projects: 850,
+  about: "We are a full-service interior design studio creating modular kitchens, bedrooms, living halls and bathrooms that feel luxurious yet practical. From the first sketch to the final handover, our team handles design, material, execution and finishing — on time and within budget.",
+  accent: "#c8a165",
+  instagram: "",
+  facebook: "",
+  youtube: "",
+  /* Estimator: 1BHK ka starting rate (Lakh me) har package ke liye */
+  prices: { Essential: 3, Premium: 5.5, Luxury: 9 },
+  waMessage: "Hello {business}! 👋\nMy name is {name}.\nI am interested in *{room}* interior design.\nBudget: {budget}\nDetails: {msg}\n\n(Sent from your website)",
+  reviews: [
+    { n: "Priya Agarwal", t: "Our modular kitchen looks exactly like the 3D design. Super neat finishing and delivered before time!", r: 5 },
+    { n: "Amit Verma", t: "Complete 3BHK interior done beautifully. Very professional team and transparent pricing.", r: 5 },
+    { n: "Neha Jain", t: "The bedroom wardrobe and false ceiling are stunning. Highly recommended!", r: 5 },
+    { n: "Sandeep Singh", t: "Loved the living hall TV unit and lighting. Guests keep complimenting it.", r: 4 },
+    { n: "Kavita Mehra", t: "Bathroom renovation was quick and clean. The vanity and glass partition look premium.", r: 5 },
+    { n: "Rohit Gupta", t: "Great ideas for a small 2BHK — they made it feel twice as big. Value for money.", r: 5 }
+  ]
+};
+</script>
+<style>
+:root{--acc:#c8a165;--bg:#100e0c;--bg2:#15120f;--card:#1b1815;--card2:#24201c;--txt:#f5f0ea;--mut:#a69d94;--line:rgba(255,255,255,.08);--r:22px;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;padding-bottom:88px;line-height:1.55}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif;font-weight:600}
+em.a{color:var(--acc);font-style:italic}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.img-fb{background:linear-gradient(135deg,#3b3129,#1d1916)!important}
+.img-fb img{opacity:0}
+svg.i{width:20px;height:20px;flex:none}
+
+/* ===== splash ===== */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:999;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#splash.hide{opacity:0;visibility:hidden}
+.sp-logo{width:100px;height:100px;margin:auto;border-radius:30px;font-size:38px;animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
+.sp-name{margin-top:18px;font-size:28px;font-family:'Playfair Display';text-align:center;opacity:0;animation:up .8s .5s forwards}
+.sp-bar{width:150px;height:3px;background:var(--line);margin:18px auto 0;border-radius:3px;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:var(--acc);animation:load 1.4s .3s forwards}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+@keyframes up{from{transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes load{to{width:100%}}
+
+.logo{display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),#7d5f33);color:#111;font-weight:700;font-family:'Playfair Display';overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+
+/* ===== header ===== */
+.appbar{position:fixed;top:0;left:0;right:0;z-index:80;transition:.4s}
+.appbar.solid,.appbar.inner{background:rgba(16,14,12,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:42px;height:42px;border-radius:13px;font-size:16px}
+.brand b{font-size:16px;display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--mut);font-size:11px}
+.hd-r{display:flex;gap:8px;align-items:center}
+.ic-btn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:0;color:var(--txt);cursor:pointer}
+.topnav{display:none;align-items:center;gap:4px;font-size:14px}
+.topnav>a,.dd>span{padding:9px 14px;border-radius:12px;color:#d8d0c8;cursor:pointer;transition:.25s;display:block}
+.topnav>a:hover,.dd:hover>span,.topnav>a.on{color:var(--acc);background:rgba(200,161,101,.08)}
+.dd{position:relative}
+.ddm{position:absolute;top:100%;left:50%;transform:translate(-50%,10px);width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;opacity:0;visibility:hidden;transition:.3s;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.dd:hover .ddm{opacity:1;visibility:visible;transform:translate(-50%,4px)}
+.ddm a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;transition:.2s}
+.ddm a:hover{background:var(--card2)}
+.ddm img{width:56px;height:44px;border-radius:10px;object-fit:cover}
+.ddm b{font-size:13px;display:block}.ddm small{font-size:11px;color:var(--mut)}
+.btn.hd-cta{display:none}
+.mi.img-fb,.rc.img-fb{min-height:200px}
+
+/* drawer */
+#drawer{position:fixed;inset:0;z-index:150;visibility:hidden}
+#drawer.on{visibility:visible}
+#drawer .bk{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:.3s}
+#drawer.on .bk{opacity:1}
+#drawer .pn{position:absolute;right:0;top:0;bottom:0;width:84%;max-width:360px;background:var(--bg2);padding:22px;transform:translateX(100%);transition:.4s var(--ease);overflow:auto}
+#drawer.on .pn{transform:none}
+.pn a.l{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.pn h6{color:var(--acc);font-size:11px;letter-spacing:2px;margin:20px 0 6px;text-transform:uppercase}
+
+/* ===== page system ===== */
+#app{min-height:100vh}
+.page{animation:pgIn .6s var(--ease)}
+@keyframes pgIn{from{opacity:0;transform:translateY(24px)}}
+.pghead{position:relative;height:340px;display:flex;align-items:flex-end;overflow:hidden}
+.pghead img,.pghead video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 12s ease-out forwards}
+.pghead:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(16,14,12,.35) 40%,var(--bg))}
+.pghead .wrap{position:relative;z-index:2;padding-bottom:30px;width:100%}
+.crumb{font-size:12px;color:#cfc6bc;margin-bottom:6px}
+.crumb a{color:var(--acc)}
+.pghead h1{font-size:clamp(34px,6vw,62px);line-height:1.08}
+.pghead p{color:#ddd;max-width:620px;margin-top:8px;font-size:15px}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .poster{background-size:cover;background-position:center;animation:kb 14s ease-out forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 40%,var(--bg) 97%)}
+.hero-c{position:relative;z-index:2;padding-top:110px;padding-bottom:64px;width:100%}
+.hero-g{display:grid;gap:30px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:40px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);font-size:13px;border:1px solid rgba(255,255,255,.16)}
+.stars{color:#ffc53d;letter-spacing:1px}
+.hero h1{font-size:clamp(40px,8vw,88px);line-height:1.02;margin:18px 0 14px}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);filter:blur(6px);transition:all .8s var(--ease)}
+.hero h1.go .w{opacity:1;transform:none;filter:none}
+.hero p.lead{color:#e2dbd3;max-width:540px;font-size:16px}
+.typed{color:var(--acc);font-weight:500;border-right:2px solid var(--acc);padding-right:3px;animation:blink 1s infinite}
+@keyframes blink{50%{border-color:transparent}}
+.btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:16px;font-weight:500;font-size:14px;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--acc);color:#111}
+.btn.pri:hover{box-shadow:0 10px 30px rgba(200,161,101,.35)}
+.btn.pri:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+@keyframes shine{60%,100%{left:130%}}
+.btn.wa{background:#25d366;color:#fff}
+.btn.gh{background:rgba(255,255,255,.09);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
+.btn.sm{padding:10px 16px;font-size:13px;border-radius:13px}
+.fl-cards{display:none;position:relative;height:420px}
+.fc{position:absolute;background:rgba(27,24,21,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:float 6s ease-in-out infinite}
+.fc img{border-radius:14px;width:100%;height:170px;object-fit:cover}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scroll-h{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;width:24px;height:38px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
+.scroll-h:before{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:#fff;animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:var(--card)}
+.marq div{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite;font-family:'Playfair Display';font-size:22px;color:var(--mut)}
+.marq span:nth-child(even){color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:70px 0}
+.sh{margin-bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sh small{color:var(--acc);letter-spacing:3px;font-size:11px;text-transform:uppercase;font-weight:600}
+.sh h2{font-size:clamp(28px,4.5vw,46px);margin-top:6px;line-height:1.12}
+.sh p{color:var(--mut);margin-top:8px;font-size:14px;max-width:580px}
+.more{color:var(--acc);font-size:14px;font-weight:500;white-space:nowrap}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center}
+.stat b{font-size:32px;font-family:'Playfair Display';color:var(--acc);display:block}
+.stat span{font-size:12px;color:var(--mut)}
+.gcard{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:12px}
+.gicon{width:54px;height:54px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none}
+.gcard .big{font-size:32px;font-weight:600;line-height:1}
+.gcard .meta{flex:1}.gcard .meta small{color:var(--mut);font-size:12px}
+
+/* room grid */
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rc{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;display:block;background:var(--card)}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.rc:hover img{transform:scale(1.1)}
+.rc:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.rc .t{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.rc .t b{font-family:'Playfair Display';font-size:19px;display:block}
+.rc .t small{font-size:12px;color:#cfc6bc}
+.rc .ar{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);display:grid;place-items:center;transition:.4s}
+.rc:hover .ar{background:var(--acc);color:#111;transform:rotate(-45deg)}
+
+/* horizontal scroller */
+.hs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{scroll-snap-align:start;flex:none}
+
+/* video band */
+.vband{position:relative;border-radius:28px;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center}
+.vband video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vband:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.vband .c{position:relative;z-index:2;padding:30px;max-width:640px}
+.vband h2{font-size:clamp(28px,5vw,50px);line-height:1.1}
+.play{width:78px;height:78px;border-radius:50%;background:var(--acc);color:#111;display:grid;place-items:center;margin:0 auto 20px;cursor:pointer;border:0;animation:ring 2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(200,161,101,.6)}70%{box-shadow:0 0 0 22px rgba(200,161,101,0)}100%{box-shadow:0 0 0 0 rgba(200,161,101,0)}}
+
+/* why */
+.why{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.wy{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;transition:.4s}
+.wy:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--acc);opacity:.07;right:-40px;top:-40px;transition:.6s}
+.wy:hover:before{transform:scale(3.5)}
+.wy:hover{transform:translateY(-6px);border-color:rgba(200,161,101,.35)}
+.wy .e{font-size:30px}
+.wy h4{margin:10px 0 4px;font-size:15px;font-weight:600}
+.wy p{font-size:12.5px;color:var(--mut)}
+
+/* masonry */
+.mas{columns:2;column-gap:12px}
+.mi{break-inside:avoid;margin-bottom:12px;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--card)}
+.mi img{width:100%;transition:transform 1s var(--ease)}
+.mi:hover img{transform:scale(1.07)}
+.mi:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75));opacity:.9}
+.mi span{position:absolute;left:12px;bottom:10px;z-index:2;font-size:13px;font-weight:500}
+.mi span small{display:block;color:var(--acc);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.mi.hide{display:none}
+.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:22px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 18px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-size:13px;cursor:pointer;transition:.3s}
+.chip.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+
+/* steps */
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
+.step b{flex:none;width:46px;height:46px;border-radius:14px;background:var(--acc);color:#111;display:grid;place-items:center;font-family:'Playfair Display';font-size:20px}
+.step h4{font-size:15px;font-weight:600}.step p{font-size:13px;color:var(--mut)}
+
+/* video cards */
+.vgrid{display:grid;gap:14px;grid-template-columns:1fr}
+.vc{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.vc .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.vc .th img,.vc .th video{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.vc:hover .th img{transform:scale(1.08)}
+.vc .th .pb{position:absolute;inset:0;display:grid;place-items:center}
+.vc .th .pb i{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:grid;place-items:center;transition:.3s}
+.vc:hover .th .pb i{background:var(--acc);color:#111;transform:scale(1.1)}
+.vc .th .du{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);font-size:11px;padding:3px 8px;border-radius:8px}
+.vc .bd{padding:14px 16px}
+.vc .bd b{font-size:15px;display:block}.vc .bd small{color:var(--mut);font-size:12px}
+
+/* reviews */
+.rv{width:86%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.rv .top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#111;background:var(--acc);flex:none}
+.rv p{font-size:14px;color:#ddd5cd;line-height:1.75}
+.rv small{color:var(--mut);font-size:11px}
+.rvg{display:grid;gap:14px}
+.rvg .rv{width:auto;max-width:none}
+
+/* about */
+.ab{display:grid;gap:22px;align-items:center}
+.owner{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
+.owner img{width:100%;height:100%;object-fit:cover}
+.owner .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(16,14,12,.75);backdrop-filter:blur(12px);padding:14px 16px;border-radius:18px;border:1px solid var(--line)}
+.owner .tag b{font-family:'Playfair Display';font-size:21px;display:block}
+.owner .tag small{color:var(--acc)}
+.txt{color:#d3cbc3;font-size:15.5px;line-height:1.85}
+.office{border-radius:var(--r);overflow:hidden;position:relative;height:260px;background:var(--card)}
+.office img{width:100%;height:100%;object-fit:cover}
+.office span{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:20px;background:rgba(0,0,0,.6);font-size:12px}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:22px;display:grid;gap:22px}
+.tl div{position:relative}
+.tl div:before{content:"";position:absolute;left:-30px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(200,161,101,.2)}
+.tl b{color:var(--acc);font-family:'Playfair Display';font-size:18px}
+.tl p{font-size:13px;color:var(--mut)}
+
+/* services detail */
+.svd{display:grid;gap:14px}
+.sd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.4s}
+.sd:hover{transform:translateY(-6px)}
+.sd .ph{height:190px;overflow:hidden;background:var(--card2)}
+.sd .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.sd:hover .ph img{transform:scale(1.1)}
+.sd .bd{padding:18px}
+.sd h3{font-size:20px}
+.sd p{font-size:13px;color:var(--mut);margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11px;padding:5px 10px;border-radius:20px;background:var(--card2);color:#d6cdc4}
+
+/* packages */
+.pk{display:grid;gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;position:relative;transition:.4s}
+.pc.hot{border-color:var(--acc);background:linear-gradient(160deg,rgba(200,161,101,.14),var(--card) 60%)}
+.pc.hot:before{content:"Most Popular";position:absolute;top:-12px;right:20px;background:var(--acc);color:#111;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+.pc h3{font-size:24px}
+.pc .pr{font-size:34px;font-family:'Playfair Display';color:var(--acc);margin:8px 0}
+.pc .pr small{font-size:13px;color:var(--mut);font-family:Poppins}
+.pc ul{list-style:none;display:grid;gap:9px;margin:16px 0 20px;font-size:13.5px;color:#d6cdc4}
+.pc li:before{content:"✓";color:var(--acc);margin-right:8px;font-weight:700}
+
+/* estimator */
+.est{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:28px;padding:24px;display:grid;gap:20px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt button{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer;font-size:13px;transition:.25s}
+.opt button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+.est label{font-size:12px;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
+.est .res{background:var(--bg);border-radius:20px;padding:22px;text-align:center;border:1px dashed rgba(200,161,101,.4)}
+.est .res b{display:block;font-family:'Playfair Display';font-size:38px;color:var(--acc);transition:.3s}
+.est .res small{color:var(--mut);font-size:12px}
+
+/* faq */
+.faq{display:grid;gap:10px}
+.fq{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.fq button{width:100%;text-align:left;background:none;border:0;color:var(--txt);padding:18px;font-size:15px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.fq button i{transition:.3s;color:var(--acc);font-style:normal;font-size:20px;line-height:1}
+.fq .an{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);color:var(--mut);font-size:14px}
+.fq .an p{padding:0 18px 18px}
+.fq.on button i{transform:rotate(45deg)}
+
+/* form + contact */
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px}
+.form label{font-size:12px;color:var(--mut)}
+.form input,.form select,.form textarea{width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:14px;border-radius:14px;font-family:inherit;font-size:14px;outline:none;transition:.3s}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--acc)}
+.form .btn{justify-content:center;width:100%}
+.cl{display:grid;gap:12px}
+.ci{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.3s}
+.ci:hover{border-color:rgba(200,161,101,.4)}
+.ci .ii{width:46px;height:46px;border-radius:14px;background:rgba(200,161,101,.14);display:grid;place-items:center;color:var(--acc);flex:none}
+.ci small{color:var(--mut);font-size:11px;display:block}
+.ci span{font-size:14px;word-break:break-word}
+.map{border-radius:var(--r);overflow:hidden;height:300px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.4) contrast(1.05)}
+.cta{border-radius:30px;padding:40px 24px;text-align:center;background:radial-gradient(circle at 20% 0%,rgba(200,161,101,.35),transparent 50%),var(--card);border:1px solid var(--line)}
+.cta h2{font-size:clamp(28px,5vw,48px);line-height:1.1}
+.cta .btns{justify-content:center}
+
+/* room page */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.feat div:before{content:"✦";color:var(--acc)}
+.rinfo{display:grid;gap:22px}
+.pricebox{background:linear-gradient(135deg,rgba(200,161,101,.16),var(--card));border:1px solid rgba(200,161,101,.3);border-radius:24px;padding:22px}
+.pricebox b{font-family:'Playfair Display';font-size:34px;color:var(--acc)}
+
+/* footer */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:50px 0 30px;margin-top:40px}
+.fg{display:grid;gap:28px}
+footer h5{font-size:13px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+footer a.fl{display:block;color:var(--mut);font-size:14px;padding:4px 0;transition:.2s}
+footer a.fl:hover{color:var(--acc);padding-left:6px}
+.soc{display:flex;gap:10px;margin-top:14px}
+.copy{text-align:center;color:var(--mut);font-size:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* bottom nav */
+.bnav{position:fixed;bottom:10px;left:10px;right:10px;z-index:90;background:rgba(27,24,21,.92);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mut);padding:6px 10px;border-radius:14px;transition:.3s;min-width:54px}
+.bnav a.on{color:var(--acc);background:rgba(200,161,101,.12)}
+.bnav .mid{margin-top:-30px;background:#25d366;color:#fff!important;width:60px;min-width:60px;height:60px;border-radius:50%;justify-content:center;animation:pulse 2s infinite}
+.bnav .mid svg{width:28px;height:28px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.fab{display:none;position:fixed;right:24px;bottom:24px;z-index:90;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;place-items:center;animation:pulse 2s infinite}
+.fab svg{width:30px;height:30px}
+#toTop{position:fixed;right:24px;bottom:100px;z-index:89;width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--acc);display:none;place-items:center;cursor:pointer;opacity:0;transition:.3s}
+#toTop.on{opacity:1}
+
+/* reveal */
+.ru,.rz,.rl,.rr{opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ru{transform:translateY(50px)}.rz{transform:scale(.88)}.rl{transform:translateX(-60px)}.rr{transform:translateX(60px)}
+.in{opacity:1!important;transform:none!important}
+
+/* lightbox + video modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.modal.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.modal .x{position:absolute;top:16px;right:16px;z-index:3}
+#lbImg{max-height:78vh;max-width:100%;border-radius:16px;animation:pop .45s}
+#lbT{margin-top:14px;font-family:'Playfair Display';font-size:20px;text-align:center}
+#lbT small{display:block;font-family:Poppins;font-size:12px;color:var(--mut)}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);z-index:3}
+#lbP{left:14px}#lbN{right:14px}
+#vmV{width:100%;max-width:1000px;max-height:80vh;border-radius:16px;background:#000}
+
+@media(min-width:700px){
+  .rgrid{grid-template-columns:repeat(3,1fr)}
+  .mas{columns:3}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .svd,.pk,.rvg{grid-template-columns:repeat(2,1fr)}
+  .feat{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1000px){
+  body{padding-bottom:0}
+  .bnav,#mBtn{display:none}
+  .fab,#toTop{display:grid}
+  .topnav{display:flex}.btn.hd-cta{display:inline-flex}
+  .appbar .wrap{height:78px}
+  section{padding:100px 0}
+  .hero-g{grid-template-columns:1.25fr 1fr}
+  .fl-cards{display:block}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .rgrid{grid-template-columns:repeat(4,1fr)}
+  .mas{columns:4}
+  .vgrid{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .step{flex-direction:column}
+  .step:not(:last-child):after{content:"";position:absolute;top:43px;right:-13px;width:14px;height:2px;background:var(--acc)}
+  .ab{grid-template-columns:1fr 1.25fr;gap:60px}
+  .svd{grid-template-columns:repeat(3,1fr)}
+  .pk{grid-template-columns:repeat(3,1fr)}
+  .rvg{grid-template-columns:repeat(3,1fr)}
+  .est{grid-template-columns:1.4fr 1fr;align-items:center;padding:40px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .fg{grid-template-columns:1.5fr 1fr 1fr 1.3fr}
+  .pghead{height:460px}
+  .rinfo{grid-template-columns:1.5fr 1fr;align-items:start}
+  .rv{width:31%}
+}
+</style>
+</head>
+<body>
+
+<div id="splash"><div><div class="sp-logo logo" id="spLogo"></div><div class="sp-name" data-f="name"></div><div class="sp-bar"><i></i></div></div></div>
+
+<header class="appbar" id="appbar"><div class="wrap">
+  <a href="#/" class="brand"><div class="logo" id="hdLogo"></div><div><b data-f="name"></b><small data-f="city"></small></div></a>
+  <nav class="topnav" id="topnav"></nav>
+  <div class="hd-r">
+    <a class="btn pri sm hd-cta" href="#/contact">Free Consultation</a>
+    <a class="ic-btn telLink" aria-label="Call"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    <button class="ic-btn" id="mBtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+  </div>
+</div></header>
+
+<div id="drawer"><div class="bk"></div><div class="pn" id="drawerPn"></div></div>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a href="#/" class="brand"><div class="logo" id="ftLogo" style="width:48px;height:48px;border-radius:14px"></div><div><b data-f="name" style="font-size:18px"></b><small data-f="tagline"></small></div></a>
+      <p style="color:var(--mut);font-size:13px;margin-top:14px;max-width:340px" id="ftAbout"></p><div class="soc" id="soc"></div></div>
+    <div><h5>Rooms</h5><div id="ftRooms"></div></div>
+    <div><h5>Company</h5><a class="fl" href="#/about">About Us</a><a class="fl" href="#/projects">Projects</a><a class="fl" href="#/videos">Videos</a><a class="fl" href="#/services">Services & Pricing</a><a class="fl" href="#/reviews">Reviews</a><a class="fl" href="#/contact">Contact</a></div>
+    <div><h5>Contact</h5><a class="fl telLink" data-f="phone"></a><a class="fl" id="ftMail" data-f="email"></a><a class="fl mapLink" target="_blank" data-f="address"></a><p class="fl" style="color:var(--mut);font-size:14px" data-f="hours"></p></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> <span data-f="name"></span>. All rights reserved.</div>
+</div></footer>
+
+<nav class="bnav" id="bnav">
+  <a href="#/" data-p="home"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+  <a href="#/rooms" data-p="rooms"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Rooms</a>
+  <a class="mid waLink" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+  <a href="#/videos" data-p="videos"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>Videos</a>
+  <a href="#/contact" data-p="contact"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Contact</a>
+</nav>
+<a class="fab waLink" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<button id="toTop" aria-label="Top">↑</button>
+
+<div class="modal" id="lb"><button class="ic-btn x" data-close>✕</button><button class="ic-btn lbn" id="lbP">‹</button><button class="ic-btn lbn" id="lbN">›</button><img id="lbImg" alt=""><p id="lbT"></p></div>
+<div class="modal" id="vm"><button class="ic-btn x" data-close>✕</button><video id="vmV" controls playsinline></video><p id="vmT" style="margin-top:14px;font-family:'Playfair Display';font-size:20px"></p></div>
+
+<script>
+(function(){
+/* ---------- link (?d=) ki details CONFIG pe lagao ---------- */
+var C = window.CONFIG;
+try{
+  var d = new URLSearchParams(location.search).get('d');
+  if(d){ var o = JSON.parse(decodeURIComponent(escape(atob(d.replace(/-/g,'+').replace(/_/g,'/'))))); for(var k in o){ if(o[k]!==''&&o[k]!=null) C[k]=o[k]; } }
+}catch(e){ console.warn('Invalid link data', e); }
+
+/* ---------- helpers ---------- */
+var $=function(s,p){return (p||document).querySelector(s)}, $$=function(s,p){return [].slice.call((p||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var U=function(id,w){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+(w||900)+'&q=75'};
+var MV=function(id,q){return 'https://assets.mixkit.co/videos/'+id+'/'+id+'-'+(q||720)+'.mp4'};
+var MT=function(id,n){return 'https://assets.mixkit.co/videos/'+id+'/'+id+'-thumb-360-'+(n||0)+'.jpg'};
+var WAICON='<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+var ARR='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M8 5v14l11-7z"/></svg>';
+var st=function(r){var f=Math.round(r);return '★★★★★'.slice(0,f)+'☆☆☆☆☆'.slice(0,5-f)};
+function img(src,alt,cls,fb){return '<img loading="lazy" src="'+src+'" alt="'+esc(alt||'')+'"'+(cls?' class="'+cls+'"':'')+(fb?' data-fb="'+fb+'"':'')+'>'}
+/* broken image → backup image → gradient */
+document.addEventListener('error',function(e){var t=e.target;if(t.tagName!=='IMG')return;if(t.dataset.fb&&!t.dataset.tried){t.dataset.tried=1;t.src=t.dataset.fb;return}t.parentNode&&t.parentNode.classList.add('img-fb')},true);
+
+/* ---------- DATA: rooms, images, videos ---------- */
+var ROOMS=[
+ {k:'kitchen',e:'🍳',t:'Modular Kitchen',s:'L, U, parallel & island layouts',d:'Smart, beautiful kitchens with soft-close hardware, tall units, quartz counters and easy-clean finishes — designed around the way your family cooks.',price:'1.5',f:['L / U / Parallel / Island','Soft-close Hinges & Drawers','Quartz / Granite Tops','Tall Pantry Units','Chimney & Hob Planning','Under-cabinet Lighting'],img:['1556911220-bff31c812dba','1600566753190-17f0baa2a6c3','1484154218962-a197022b5858','1556909114-f6e7ad7d3136','1565538810643-b5bdb714032a','1600489000022-c2086d79f9d4']},
+ {k:'bedroom',e:'🛏️',t:'Master Bedroom',s:'Wardrobes, bed panels & lighting',d:'Calm, luxurious bedrooms with designer bed back panels, sliding wardrobes, dressing units and warm ambient lighting.',price:'1.8',f:['Sliding / Hinged Wardrobes','Upholstered Bed Back','Dressing Unit','Cove & Profile Lighting','Side Tables & Study','Blackout Curtains'],img:['1616594039964-ae9021a400a0','1505693416388-ac5ce068fe85','1540518614846-7eded433c457','1522771739844-6a9f6d5f14af','1617325247661-675ab4b64ae2','1560185007-cde436f6a4d0'],v:4196},
+ {k:'living',e:'🛋️',t:'Living Hall',s:'TV units, ceilings & panelling',d:'Statement living rooms with custom TV units, false ceilings, fluted panels and layered lighting that make every guest say wow.',price:'2',f:['Custom TV Unit','False Ceiling','Fluted / PU Wall Panels','Crockery & Bar Unit','Sofa & Layout Planning','Smart Lighting'],img:['1586023492125-27b2c045efd7','1618221195710-dd6b41faaea6','1600607687939-ce8a6c25118c','1600210492486-724fe5c67fb0','1583847268964-b28dc8f51f92','1567016432779-094069958ea5'],v:39177},
+ {k:'bathroom',e:'🛁',t:'Bathroom',s:'Vanities, tiles & glass partitions',d:'Spa-like bathrooms with premium tiles, floating vanities, glass shower partitions and concealed fittings.',price:'0.9',f:['Floating Vanity','Glass Shower Partition','Premium Tiles','Concealed Fittings','Mirror with LED','Anti-skid Flooring'],img:['1552321554-5fefe8c9ef14','1620626011761-996317b8d101','1584622650111-993a426fbf0a','1600566752355-35792bedcfea','1507652313519-d4e9174996dd']},
+ {k:'dining',e:'🍽️',t:'Dining Area',s:'Crockery units & pendant lights',d:'Warm dining spaces with crockery units, statement pendant lights and textured walls for family time.',price:'0.8',f:['Crockery Unit','Pendant Lights','Accent Wall','Dining Table Design','Bar Counter','Wash Basin Area'],img:['1617806118233-18e1de247200','1615873968403-89e068629265','1604578762246-41134e37f9cc']},
+ {k:'kids',e:'🧸',t:'Kids Room',s:'Fun, safe & smart storage',d:'Playful yet practical kids rooms with study tables, bunk beds, rounded edges and plenty of storage.',price:'1.2',f:['Study Table','Bunk / Loft Bed','Toy Storage','Theme Wall','Rounded Safe Edges','Bookshelves'],img:['1596276020587-8044fe049813','1513694203232-719a280e022f']},
+ {k:'wardrobe',e:'👔',t:'Wardrobe & Walk-in',s:'Organised, elegant storage',d:'Floor-to-ceiling and walk-in wardrobes with glass shutters, profile lights and smart accessories.',price:'1',f:['Walk-in Closet','Glass Shutters','Profile Lighting','Pull-out Accessories','Loft Storage','Mirror Shutters'],img:['1595428774223-ef52624120d2','1558997519-83ea9252edf8'],v:35798},
+ {k:'office',e:'💼',t:'Office Interior',s:'Workspaces that inspire',d:'Productive offices and home studies with ergonomic workstations, cabins, conference rooms and brand walls.',price:'3',f:['Workstations','Cabins','Conference Room','Reception','Brand Wall','Acoustic Panels'],img:['1497366216548-37526070297c','1497366811353-6870744d04b2','1524758631624-e2822e304c36'],v:15799}
+];
+ROOMS.forEach(function(r){r.fb=U(r.img[0],900)});
+var RK={};ROOMS.forEach(function(r){RK[r.k]=r});
+var ALL=[];ROOMS.forEach(function(r){r.img.forEach(function(i,j){ALL.push({k:r.k,t:r.t,i:i,n:j})})});
+ALL.sort(function(a,b){return a.n-b.n});
+
+var VIDS=[
+ {id:39177,t:'Luxury Living Room Walkthrough',s:'Chandelier, panelling & lighting',k:'living',du:'0:20'},
+ {id:4196,t:'Premium Bedroom Tour',s:'Minimal luxury bedroom',k:'bedroom',du:'0:15'},
+ {id:4488,t:'Modern Minimalist Suite',s:'Clean lines, warm textures',k:'bedroom',du:'0:15'},
+ {id:35798,t:'Walk-in Wardrobe',s:'Organised closet design',k:'wardrobe',du:'0:12'},
+ {id:4029,t:'Room with Terrace View',s:'Indoor–outdoor living',k:'living',du:'0:14'},
+ {id:4046,t:'White Luxury Suite',s:'Bright, airy interiors',k:'bedroom',du:'0:12'},
+ {id:15847,t:'Design Presentation to Client',s:'How we present your 3D design',k:'process',du:'0:18'},
+ {id:15799,t:'Planning in Our Studio',s:'Drawings & layout planning',k:'process',du:'0:16'},
+ {id:21219,t:'Choosing Colours & Materials',s:'Material and colour selection',k:'process',du:'0:12'}
+];
+
+var SERV=[
+ {t:'Modular Kitchens',e:'🍳',k:'kitchen',d:'Factory-finished modular kitchens with 10-year warranty hardware.',tg:['Acrylic','PU','Laminate','Quartz']},
+ {t:'Wardrobes',e:'🚪',k:'wardrobe',d:'Sliding, hinged and walk-in wardrobes with smart accessories.',tg:['Sliding','Walk-in','Glass','Loft']},
+ {t:'False Ceiling',e:'💡',k:'living',d:'Gypsum and POP ceilings with cove, profile and spot lighting.',tg:['Gypsum','POP','Cove LED','Wooden']},
+ {t:'TV & Wall Units',e:'📺',k:'living',d:'Custom TV units, fluted panels, stone and wooden walls.',tg:['Fluted','Marble','PU','Back-lit']},
+ {t:'Bathroom Makeover',e:'🛁',k:'bathroom',d:'Complete renovation with vanities, tiles and glass partitions.',tg:['Vanity','Tiles','Shower','Fittings']},
+ {t:'3D Design & Visualisation',e:'🎨',k:'living',d:'See photo-realistic 3D views of every room before work starts.',tg:['3D Views','Walkthrough','Mood Board']},
+ {t:'Full Home Interiors',e:'🏠',k:'bedroom',d:'Turnkey 1–4 BHK and villa interiors — design to handover.',tg:['1-4 BHK','Villa','Turnkey']},
+ {t:'Office & Commercial',e:'💼',k:'office',d:'Offices, showrooms, clinics and cafes designed for your brand.',tg:['Office','Showroom','Cafe','Clinic']},
+ {t:'Painting & Wallpaper',e:'🖌️',k:'dining',d:'Textured paints, wallpapers and accent walls.',tg:['Texture','Wallpaper','Accent']}
+];
+var WHY=[['🏆','Quality Materials','BWP plywood, branded hardware & premium finishes.'],['⏱️','On-time Delivery','Fixed timelines with weekly progress updates.'],['💰','Transparent Pricing','Detailed quotation — no hidden costs.'],['🛡️','Up to 10-Yr Warranty','Warranty on modular work & hardware.'],['🎨','Free 3D Design','See your home in 3D before we build it.'],['👷','Own Expert Team','Trained carpenters, painters & supervisors.'],['🧹','Clean Handover','Deep cleaning before we give you the keys.'],['📞','After-sales Support','Quick service even after the project.']];
+var STEPS=[['Meet & Measure','Free consultation and site measurement at your home.'],['3D Design','Layouts, materials and realistic 3D views for approval.'],['Execution','Factory-finished work installed by our own team.'],['Handover','Quality check, deep cleaning and keys to your dream home.']];
+var FAQ=[['How much does a full home interior cost?','It depends on size, materials and design. Use our estimator for a rough idea, or book a free site visit for an exact quotation.'],['How long does a project take?','A modular kitchen takes about 3–4 weeks; a complete 2–3 BHK usually takes 45–60 days after design approval.'],['Do you provide 3D designs?','Yes — we share realistic 3D views of every room before execution starts, so you know exactly how it will look.'],['Is there a warranty?','Yes, modular work and hardware come with warranty. Exact terms are shared in your quotation.'],['Do you work outside the city?','Yes, we take projects in nearby cities too. Contact us on WhatsApp with your location.'],['Can I see your completed projects?','Absolutely! Visit our studio or ask on WhatsApp and we will share photos, videos and arrange a site visit.']];
+
+/* ---------- global setup ---------- */
+document.documentElement.style.setProperty('--acc',C.accent||'#c8a165');
+document.title=C.name+' | Interior Designer in '+C.city;
+function fill(root){$$('[data-f]',root).forEach(function(el){el.textContent=C[el.dataset.f]||''})}
+fill(document);
+$('#yr').textContent=new Date().getFullYear();
+$('#ftAbout').textContent=(C.about||'').slice(0,150)+'…';
+var initials=C.name.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+['#spLogo','#hdLogo','#ftLogo'].forEach(function(s){var el=$(s);if(C.logo)el.innerHTML='<img src="'+esc(C.logo)+'" alt="logo">';else el.textContent=initials});
+
+var tel='tel:+91'+String(C.phone).replace(/\D/g,'').slice(-10);
+var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.name+' '+C.address);
+var GL=C.gmbLink||maps;
+function wa(t){return 'https://wa.me/'+String(C.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
+var WA_DEF=wa('Hello '+C.name+'! I visited your website and want to know more about your interior design services.');
+function links(root){
+  $$('.telLink',root).forEach(function(a){a.href=tel});
+  $$('.waLink',root).forEach(function(a){if(!a.dataset.msg)a.href=WA_DEF;else a.href=wa(a.dataset.msg)});
+  $$('.mapLink',root).forEach(function(a){a.href=maps});
+  $$('.gLink',root).forEach(function(a){a.href=GL;a.target='_blank'});
+}
+$('#ftMail').href='mailto:'+C.email;
+var SOC={instagram:'IG',facebook:'FB',youtube:'YT'};
+$('#soc').innerHTML=Object.keys(SOC).filter(function(k){return C[k]}).map(function(k){return '<a class="ic-btn" target="_blank" href="'+esc(C[k])+'" style="font-size:12px;font-weight:600">'+SOC[k]+'</a>'}).join('')+'<a class="ic-btn gLink" style="font-size:12px;font-weight:600">G</a>';
+$('#ftRooms').innerHTML=ROOMS.map(function(r){return '<a class="fl" href="#/room/'+r.k+'">'+r.t+'</a>'}).join('');
+
+/* top nav (desktop) + drawer (mobile) */
+$('#topnav').innerHTML='<a href="#/" data-p="home">Home</a><div class="dd"><span>Rooms ▾</span><div class="ddm">'+ROOMS.map(function(r){return '<a href="#/room/'+r.k+'">'+img(U(r.img[0],200),r.t,'',r.fb)+'<div><b>'+r.e+' '+r.t+'</b><small>'+r.s+'</small></div></a>'}).join('')+'</div></div><a href="#/projects" data-p="projects">Projects</a><a href="#/videos" data-p="videos">Videos</a><a href="#/services" data-p="services">Services</a><a href="#/about" data-p="about">About</a><a href="#/reviews" data-p="reviews">Reviews</a><a href="#/contact" data-p="contact">Contact</a>';
+$('#drawerPn').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b class="serif" style="font-size:22px">Menu</b><button class="ic-btn" id="dClose">✕</button></div>'+[['#/','🏠 Home'],['#/rooms','🧩 All Rooms'],['#/projects','🖼️ Projects'],['#/videos','🎬 Videos'],['#/services','🛠️ Services & Pricing'],['#/about','👤 About Us'],['#/reviews','⭐ Reviews'],['#/contact','📍 Contact']].map(function(x){return '<a class="l" href="'+x[0]+'">'+x[1]+'<span>›</span></a>'}).join('')+'<h6>Rooms</h6>'+ROOMS.map(function(r){return '<a class="l" href="#/room/'+r.k+'">'+r.e+' '+r.t+'<span>›</span></a>'}).join('')+'<a class="btn wa waLink" target="_blank" style="width:100%;justify-content:center;margin-top:20px">'+WAICON+'Chat on WhatsApp</a>';
+function drawer(on){$('#drawer').classList.toggle('on',on)}
+$('#mBtn').onclick=function(){drawer(true)};
+$('#drawer').addEventListener('click',function(e){if(e.target.classList.contains('bk')||e.target.closest('#dClose')||e.target.closest('a'))drawer(false)});
+links(document);
+
+/* ---------- reusable blocks ---------- */
+function head(title,sub,bg,crumb,vid){
+  return '<div class="pghead">'+(vid?'<video autoplay muted loop playsinline poster="'+bg+'"><source src="'+MV(vid)+'" type="video/mp4"><source src="'+MV(vid,360)+'" type="video/mp4"></video>':img(bg,title))+'<div class="wrap"><div class="crumb"><a href="#/">Home</a> / '+(crumb||title)+'</div><h1 class="ru">'+title+'</h1>'+(sub?'<p class="ru">'+sub+'</p>':'')+'</div></div>';
+}
+function sh(sm,h,p,more){return '<div class="sh ru"><div><small>'+sm+'</small><h2>'+h+'</h2>'+(p?'<p>'+p+'</p>':'')+'</div>'+(more?'<a class="more" href="'+more[0]+'">'+more[1]+' →</a>':'')+'</div>'}
+function roomGrid(list){return '<div class="rgrid">'+list.map(function(r,i){return '<a class="rc rz" style="transition-delay:'+(i%4*.08)+'s" href="#/room/'+r.k+'">'+img(U(r.img[0],700),r.t,'',r.fb)+'<span class="ar">'+ARR+'</span><div class="t"><b>'+r.e+' '+r.t+'</b><small>'+r.s+'</small></div></a>'}).join('')+'</div>'}
+function masonry(list){return '<div class="mas" id="mas">'+list.map(function(it,i){return '<div class="mi ru" data-k="'+it.k+'" data-i="'+i+'">'+img(U(it.i,700),it.t,'',RK[it.k].fb)+'<span><small>'+it.k+'</small>'+it.t+'</span></div>'}).join('')+'</div>'}
+function vidCards(list){return '<div class="vgrid">'+list.map(function(v,i){return '<div class="vc ru" style="transition-delay:'+(i%3*.08)+'s" data-vid="'+v.id+'" data-t="'+esc(v.t)+'"><div class="th">'+img(MT(v.id),v.t)+'<div class="pb"><i>'+PLAY+'</i></div><span class="du">'+v.du+'</span></div><div class="bd"><b>'+v.t+'</b><small>'+v.s+'</small></div></div>'}).join('')+'</div>'}
+function stats(){return '<div class="stats"><div class="stat ru"><b data-c="'+C.experience+'">0</b><span>Years Experience</span></div><div class="stat ru"><b data-c="'+C.projects+'">0</b><span>Projects Completed</span></div><div class="stat ru"><b data-c="'+C.rating+'" data-dec="1">0</b><span>Google Rating</span></div><div class="stat ru"><b data-c="'+C.reviewsCount+'">0</b><span>Happy Reviews</span></div></div>'}
+var GSVG='<svg width="28" height="28" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-4z"/></svg>';
+function gcard(){return '<a class="gcard rz gLink"><div class="gicon">'+GSVG+'</div><div class="meta"><div style="display:flex;align-items:center;gap:10px"><span class="big">'+C.rating+'</span><span class="stars">'+st(C.rating)+'</span></div><small>Based on '+C.reviewsCount+' Google reviews</small></div><span style="color:var(--acc);font-size:13px">Review ›</span></a>'}
+function revCard(r,i){return '<div class="rv rr" style="transition-delay:'+(i%3*.1)+'s"><div class="top"><div class="av">'+esc((r.n||'?')[0])+'</div><div><b style="font-size:14px">'+esc(r.n)+'</b><div class="stars" style="font-size:12px">'+st(r.r||5)+'</div></div></div><p>“'+esc(r.t)+'”</p><small>'+GSVG.replace('width="28" height="28"','width="12" height="12" style="vertical-align:-1px"')+' Google Review</small></div>'}
+function steps(){return '<div class="steps">'+STEPS.map(function(s,i){return '<div class="step rl" style="transition-delay:'+(i*.12)+'s"><b>'+(i+1)+'</b><div><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div></div>'}).join('')+'</div>'}
+function why(n){return '<div class="why">'+WHY.slice(0,n||8).map(function(w,i){return '<div class="wy ru" style="transition-delay:'+(i%4*.08)+'s"><div class="e">'+w[0]+'</div><h4>'+w[1]+'</h4><p>'+w[2]+'</p></div>'}).join('')+'</div>'}
+function cta(t,s){return '<section><div class="wrap"><div class="cta rz"><h2>'+(t||'Ready to design your <em class="a">dream home?</em>')+'</h2><p style="color:var(--mut);margin-top:10px">'+(s||'Book a free consultation and get a 3D design for your space.')+'</p><div class="btns"><a class="btn wa waLink" target="_blank">'+WAICON+'WhatsApp Us</a><a class="btn gh telLink">📞 Call Now</a><a class="btn pri" href="#/contact">Get Free Quote '+ARR+'</a></div></div></div></section>'}
+function form(room){return '<form class="form rz waForm"><label>Your Name<input name="n" required placeholder="Enter your name"></label><label>Which space?<select name="r">'+ROOMS.map(function(r){return '<option'+(room===r.k?' selected':'')+'>'+r.t+'</option>'}).join('')+'<option>Full Home Interior</option></select></label><label>Budget<select name="b"><option>Under ₹2 Lakh</option><option>₹2 – 5 Lakh</option><option>₹5 – 10 Lakh</option><option>₹10 – 20 Lakh</option><option>₹20 Lakh+</option><option>Not decided</option></select></label><label>Message (optional)<textarea name="m" rows="3" placeholder="e.g. 3BHK flat, possession next month"></textarea></label><button class="btn wa" type="submit">'+WAICON+'Send on WhatsApp</button></form>'}
+function faq(){return '<div class="faq">'+FAQ.map(function(f){return '<div class="fq ru"><button>'+f[0]+'<i>+</i></button><div class="an"><p>'+f[1]+'</p></div></div>'}).join('')+'</div>'}
+function estimator(){var P=C.prices||{};return '<div class="est rz" id="est"><div><small style="color:var(--acc);letter-spacing:3px;font-size:11px;font-weight:600">COST CALCULATOR</small><h2 style="font-size:clamp(26px,4vw,38px);margin:6px 0 18px">Estimate your interior cost</h2><label>Home Type</label><div class="opt" data-g="h"><button data-v="1">1 BHK</button><button data-v="1.6" class="on">2 BHK</button><button data-v="2.2">3 BHK</button><button data-v="3">4 BHK</button><button data-v="4.5">Villa</button></div><br><label>Package</label><div class="opt" data-g="p">'+Object.keys(P).map(function(k,i){return '<button data-v="'+P[k]+'"'+(i===1?' class="on"':'')+'>'+k+'</button>'}).join('')+'</div></div><div class="res"><small>Approximate Budget</small><b id="estV">—</b><small>Final price depends on site, size & materials</small><a class="btn wa" id="estWa" target="_blank" style="width:100%;justify-content:center;margin-top:16px">'+WAICON+'Get Exact Quote</a></div></div>'}
+
+/* ---------- PAGES ---------- */
+var P={};
+P.home=function(){
+  var heroBg=U('1600210492486-724fe5c67fb0',1800);
+  var words=('Luxury Interiors for '+C.city).split(' ');
+  return '<div class="hero"><div class="poster" style="background-image:url('+heroBg+')"></div><video autoplay muted loop playsinline poster="'+heroBg+'"><source src="'+MV(39177)+'" type="video/mp4"><source src="'+MV(39177,360)+'" type="video/mp4"></video><div class="hero-c wrap"><div class="hero-g"><div>'
+  +'<a class="pill gLink"><span class="stars">★★★★★</span> '+C.rating+' Google Rating · '+C.reviewsCount+' reviews</a>'
+  +'<h1 id="heroH">'+words.map(function(w,i){return '<span class="w" style="transition-delay:'+(i*.12)+'s">'+(i===0?'<em class="a">'+esc(w)+'</em>':esc(w))+'</span>'}).join(' ')+'</h1>'
+  +'<p class="lead">'+esc(C.tagline)+' — we design beautiful <span class="typed" id="typed"></span></p>'
+  +'<div class="btns"><a href="#/contact" class="btn pri">Free Consultation '+ARR+'</a><a class="btn wa waLink" target="_blank">'+WAICON+'WhatsApp</a><a class="btn gh" href="#/videos">▶ Watch Videos</a></div></div>'
+  +'<div class="fl-cards"><div class="fc" style="width:300px;right:20px;top:0">'+img(U(ROOMS[0].img[0],600),'Kitchen','',ROOMS[0].fb)+'<b style="display:block;margin-top:10px">Modular Kitchen</b><small style="color:var(--mut)">Recently completed ✓</small></div><div class="fc" style="width:230px;left:0;top:190px;animation-delay:-3s">'+img(U(ROOMS[1].img[0],500),'Bedroom','',ROOMS[1].fb).replace('<img','<img style="height:120px"')+'<b style="display:block;margin-top:8px;font-size:14px">Master Bedroom</b></div><a class="fc gLink" style="right:40px;bottom:0;display:flex;gap:12px;align-items:center;animation-delay:-1.5s"><div class="gicon" style="width:44px;height:44px">'+GSVG+'</div><div><b style="font-size:22px">'+C.rating+' </b><span class="stars">★★★★★</span><br><small style="color:var(--mut)">'+C.reviewsCount+' Google reviews</small></div></a></div>'
+  +'</div></div><div class="scroll-h"></div></div>'
+  +'<div class="marq"><div>'+(function(){var s=[];ROOMS.forEach(function(r){s.push(r.t,'✦')});s=s.concat(['False Ceiling','✦','TV Units','✦','3D Design','✦']);return s.concat(s).map(function(x){return '<span>'+x+'</span>'}).join('')})()+'</div></div>'
+  +'<section style="padding-top:40px"><div class="wrap">'+stats()+gcard()+'</div></section>'
+  +'<section style="padding-top:20px"><div class="wrap">'+sh('Our Spaces','Rooms we <em class="a">transform</em>','Tap any room to see designs, features and starting price.',['#/rooms','All rooms'])+roomGrid(ROOMS)+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap"><div class="vband rz"><video autoplay muted loop playsinline poster="'+MT(4196)+'"><source src="'+MV(4196)+'" type="video/mp4"><source src="'+MV(4196,360)+'" type="video/mp4"></video><div class="c"><button class="play" data-vid="4196" data-t="Premium Bedroom Tour">'+PLAY+'</button><h2>Step inside our <em class="a">designs</em></h2><p style="color:#ddd;margin:10px 0 20px">Watch walkthroughs of living rooms, bedrooms and wardrobes.</p><a class="btn pri" href="#/videos">View all videos '+ARR+'</a></div></div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Why Us','Why families <em class="a">trust us</em>')+why()+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Portfolio','Recent Projects','',['#/projects','View all'])+masonry(ALL.slice(0,12))+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('How it works','Simple 4-step process')+steps()+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+estimator()+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap"><div class="ab"><div class="owner rl">'+img(esc(C.ownerPhoto),C.ownerName)+'<div class="tag"><b>'+esc(C.ownerName)+'</b><small>'+esc(C.ownerRole)+'</small></div></div><div class="rr">'+sh('About Us','Meet the designer')+'<p class="txt">'+esc(C.about)+'</p><div class="btns"><a class="btn pri" href="#/about">Know more '+ARR+'</a><a class="btn gh telLink">📞 '+esc(C.phone)+'</a></div></div></div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Testimonials','What clients say','',['#/reviews','All reviews'])+'<div class="hs">'+(C.reviews||[]).map(revCard).join('')+'</div></div></section>'
+  +cta();
+};
+P.rooms=function(){return head('All Rooms','Explore every space we design — tap a room to see photos, features and starting price.',U('1618221195710-dd6b41faaea6',1800),'Rooms')+'<section><div class="wrap">'+roomGrid(ROOMS)+'</div></section><section style="padding-top:0"><div class="wrap">'+estimator()+'</div></section>'+cta()};
+P.room=function(k){var r=RK[k];if(!r)return P.rooms();var others=ROOMS.filter(function(x){return x.k!==k});
+  var msg='Hello '+C.name+'! I want a quote for *'+r.t+'* interior design.';
+  return head(r.e+' '+r.t,r.s,U(r.img[0],1800),'<a href="#/rooms">Rooms</a> / '+r.t,r.v)
+  +'<section><div class="wrap"><div class="rinfo"><div class="rl"><p class="txt">'+r.d+'</p><h3 style="margin:26px 0 14px;font-size:22px">What we include</h3><div class="feat">'+r.f.map(function(x){return '<div>'+x+'</div>'}).join('')+'</div></div>'
+  +'<div class="pricebox rr"><small style="color:var(--mut)">Starting from</small><br><b>₹'+r.price+' Lakh*</b><p style="color:var(--mut);font-size:12px;margin:6px 0 16px">*Indicative. Final price depends on size & materials.</p><a class="btn wa waLink" data-msg="'+esc(msg)+'" target="_blank" style="width:100%;justify-content:center">'+WAICON+'Get '+r.t+' Quote</a><a class="btn gh telLink" style="width:100%;justify-content:center;margin-top:10px">📞 Call '+esc(C.phone)+'</a></div></div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Gallery',r.t+' Designs')+masonry(ALL.filter(function(x){return x.k===k}))+'</div></section>'
+  +(r.v?'<section style="padding-top:0"><div class="wrap">'+sh('Video',r.t+' walkthrough')+vidCards(VIDS.filter(function(v){return v.k===k}))+'</div></section>':'')
+  +'<section style="padding-top:0"><div class="wrap two"><div>'+sh('Enquiry','Plan your '+r.t)+'<p class="txt" style="margin-bottom:16px">Share a few details and our designer will get back to you on WhatsApp with ideas and a quote.</p>'+why(4).replace('class="why"','class="why" style="grid-template-columns:1fr 1fr"')+'</div>'+form(k)+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Explore more','Other rooms')+'<div class="hs">'+others.map(function(o){return '<a class="rc" style="width:240px" href="#/room/'+o.k+'">'+img(U(o.img[0],500),o.t,'',o.fb)+'<span class="ar">'+ARR+'</span><div class="t"><b>'+o.e+' '+o.t+'</b><small>'+o.s+'</small></div></a>'}).join('')+'</div></div></section>';
+};
+P.projects=function(){return head('Our Projects','A look at kitchens, bedrooms, living halls and bathrooms we have designed.',U('1600607687939-ce8a6c25118c',1800),'Projects')+'<section><div class="wrap"><div class="chips" id="chips"><div class="chip on" data-k="all">✨ All</div>'+ROOMS.map(function(r){return '<div class="chip" data-k="'+r.k+'">'+r.e+' '+r.t+'</div>'}).join('')+'</div>'+masonry(ALL)+'</div></section>'+cta()};
+P.videos=function(){return head('Design Videos','Walk through our spaces and see how we work.',MT(39177),'Videos',39177)+'<section><div class="wrap">'+vidCards(VIDS)+'<p style="color:var(--mut);font-size:11px;margin-top:20px">Demo videos: Mixkit (free license). Replace with your own project videos.</p></div></section>'+cta()};
+P.services=function(){var P2=C.prices||{},ks=Object.keys(P2);var feats=[['Laminate finish','Standard hardware','Basic false ceiling','2D layout + 3D views','5-year warranty'],['Acrylic / PU finish','Soft-close branded hardware','Designer ceiling with cove light','Full 3D design','Wall panelling','10-year warranty'],['Premium PU / veneer / glass','Imported hardware & accessories','Smart & automated lighting','Walkthrough video','Custom furniture & decor','Dedicated project manager']];
+  return head('Services & Pricing','Everything you need for a beautiful home — under one roof.',U('1583847268964-b28dc8f51f92',1800),'Services')
+  +'<section><div class="wrap"><div class="svd">'+SERV.map(function(s,i){var r=RK[s.k];return '<div class="sd ru" style="transition-delay:'+(i%3*.08)+'s"><div class="ph">'+img(U(r.img[i%r.img.length],700),s.t,'',r.fb)+'</div><div class="bd"><h3>'+s.e+' '+s.t+'</h3><p>'+s.d+'</p><div class="tags">'+s.tg.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div></div>'}).join('')+'</div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Packages','Choose your <em class="a">package</em>','Indicative starting prices for a 1 BHK. Use the calculator for your home size.')+'<div class="pk">'+ks.map(function(k,i){return '<div class="pc ru'+(i===1?' hot':'')+'"><h3>'+k+'</h3><div class="pr">₹'+P2[k]+' L<small> onwards</small></div><ul>'+(feats[i]||feats[0]).map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><a class="btn '+(i===1?'pri':'gh')+' waLink" target="_blank" data-msg="Hello '+esc(C.name)+'! I am interested in the *'+k+'* package." style="width:100%;justify-content:center">Choose '+k+'</a></div>'}).join('')+'</div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+estimator()+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('How it works','Our process')+steps()+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('FAQ','Common questions')+faq()+'</div></section>'+cta();
+};
+P.about=function(){var y=new Date().getFullYear(),s=y-(+C.experience||10);
+  return head('About Us',esc(C.tagline),esc(C.officePhoto),'About')
+  +'<section><div class="wrap"><div class="ab"><div class="owner rl">'+img(esc(C.ownerPhoto),C.ownerName)+'<div class="tag"><b>'+esc(C.ownerName)+'</b><small>'+esc(C.ownerRole)+'</small></div></div><div class="rr">'+sh('Our Story','Designing homes in '+esc(C.city)+' since '+s)+'<p class="txt">'+esc(C.about)+'</p><div class="btns"><a class="btn wa waLink" target="_blank">'+WAICON+'Talk to '+esc((C.ownerName||'us').split(' ')[0])+'</a><a class="btn gh telLink">📞 Call</a></div></div></div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+stats()+gcard()+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap two"><div>'+sh('Our Studio','Visit our office')+'<div class="office rz">'+img(esc(C.officePhoto),'Office')+'<span>📍 '+esc(C.city)+' Studio</span></div><a class="ci mapLink" target="_blank" style="margin-top:12px"><div class="ii">📍</div><div><small>Address · Get directions</small><span>'+esc(C.address)+'</span></div></a></div><div>'+sh('Journey','Our milestones')+'<div class="tl"><div class="ru"><b>'+s+'</b><p>Started as a small design studio with a passion for beautiful homes.</p></div><div class="ru"><b>'+(s+Math.max(1,Math.round((y-s)/3)))+'</b><p>Set up our own team of carpenters, painters and supervisors.</p></div><div class="ru"><b>'+(s+Math.max(2,Math.round((y-s)*2/3)))+'</b><p>Expanded to full home and commercial interiors.</p></div><div class="ru"><b>'+y+'</b><p>'+C.projects+'+ projects completed and '+C.rating+'★ rated on Google.</p></div></div></div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Behind the scenes','How we work')+vidCards(VIDS.filter(function(v){return v.k==='process'}))+'</div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('Values','What we stand for')+why()+'</div></section>'+cta();
+};
+P.reviews=function(){return head('Client Reviews','Real words from happy homeowners.',U('1586023492125-27b2c045efd7',1800),'Reviews')+'<section><div class="wrap"><div class="two" style="margin-bottom:30px"><div class="gcard rz" style="margin:0;flex-direction:column;text-align:center;padding:34px"><div class="gicon">'+GSVG+'</div><div class="big" style="font-size:64px;font-family:\'Playfair Display\'">'+C.rating+'</div><div class="stars" style="font-size:24px">'+st(C.rating)+'</div><small style="color:var(--mut)">'+C.reviewsCount+' reviews on Google</small><div class="btns" style="justify-content:center"><a class="btn pri gLink">Write a Review ✍️</a><a class="btn gh gLink">See on Google</a></div></div><div class="rr"><h2 style="font-size:clamp(26px,4vw,40px)">Loved by <em class="a">'+C.reviewsCount+'+ families</em></h2><p class="txt" style="margin-top:12px">Every home we design is a relationship. Here is what some of our clients say about working with '+esc(C.name)+'.</p></div></div><div class="rvg">'+(C.reviews||[]).map(revCard).join('')+'</div></div></section>'+cta()};
+P.contact=function(){return head('Contact Us','Visit our studio, call us, or send your requirement on WhatsApp.',esc(C.officePhoto),'Contact')
+  +'<section><div class="wrap two"><div><div class="cl"><a class="ci ru telLink"><div class="ii">📞</div><div><small>Call us</small><span>'+esc(C.phone)+'</span></div></a><a class="ci ru waLink" target="_blank"><div class="ii" style="color:#25d366;background:rgba(37,211,102,.12)">'+WAICON+'</div><div><small>WhatsApp</small><span>Chat with us instantly</span></div></a><a class="ci ru" href="mailto:'+esc(C.email)+'"><div class="ii">✉️</div><div><small>Email</small><span>'+esc(C.email)+'</span></div></a><a class="ci ru mapLink" target="_blank"><div class="ii">📍</div><div><small>Office · Get directions</small><span>'+esc(C.address)+'</span></div></a><div class="ci ru"><div class="ii">🕘</div><div><small>Working Hours</small><span>'+esc(C.hours||'')+'</span></div></div></div><div class="map rz" style="margin-top:12px"><iframe loading="lazy" title="map" src="https://maps.google.com/maps?q='+encodeURIComponent(C.address)+'&z=15&output=embed"></iframe></div></div><div>'+sh('Free Quote','Tell us about your space')+form()+'</div></div></section>'
+  +'<section style="padding-top:0"><div class="wrap">'+sh('FAQ','Common questions')+faq()+'</div></section>';
+};
+
+/* ---------- router ---------- */
+var io;
+function route(){
+  var h=(location.hash||'#/').replace(/^#\/?/,''),parts=h.split('/'),pg=parts[0]||'home';
+  if(!P[pg]){pg='home'}
+  var app=$('#app');app.innerHTML='<div class="page">'+P[pg](parts[1])+'</div>';
+  window.scrollTo(0,0);
+  $('#appbar').classList.toggle('inner',pg!=='home');
+  $$('#topnav [data-p], #bnav [data-p]').forEach(function(a){var p=a.dataset.p;a.classList.toggle('on',p===pg||(p==='rooms'&&pg==='room'))});
+  links(app);init(app);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- page interactions ---------- */
+var typeT;
+function init(root){
+  /* reveal */
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  $$('.ru,.rz,.rl,.rr',root).forEach(function(el){io.observe(el)});
+  /* counters */
+  var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,to=+el.dataset.c,dec=el.dataset.dec,s=null;(function f(t){if(!s)s=t;var p=Math.min((t-s)/1800,1),v=to*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(1):Math.floor(v)+'+';if(p<1)requestAnimationFrame(f)})(performance.now());co.unobserve(el)})});
+  $$('[data-c]',root).forEach(function(el){co.observe(el)});
+  /* hero */
+  var hh=$('#heroH',root);if(hh)setTimeout(function(){hh.classList.add('go')},splashDone?100:1800);
+  clearTimeout(typeT);var ty=$('#typed',root);
+  if(ty){var tw=['Modular Kitchens','Dream Bedrooms','Elegant Living Halls','Luxury Bathrooms','Complete Homes'],ti=0,ci=0,del=false;(function type(){var w=tw[ti];ty.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;typeT=setTimeout(type,1400);return}else{del=false;ti=(ti+1)%tw.length}typeT=setTimeout(type,del?40:90)})()}
+  /* forms */
+  $$('.waForm',root).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var m=(C.waMessage||'').replace(/{business}/g,C.name).replace(/{name}/g,f.n.value).replace(/{room}/g,f.r.value).replace(/{budget}/g,f.b.value).replace(/{msg}/g,f.m.value||'-');window.open(wa(m),'_blank')}});
+  /* estimator */
+  var est=$('#est',root);if(est){var calc=function(){var h=$('[data-g=h] .on',est),p=$('[data-g=p] .on',est);if(!h||!p)return;var v=+h.dataset.v*+p.dataset.v,lo=(v*.85).toFixed(1),hi=(v*1.15).toFixed(1);$('#estV',est).textContent='₹'+lo+' – '+hi+' L';$('#estWa',est).href=wa('Hello '+C.name+'! I want a quote for *'+h.textContent+'* interiors, *'+p.textContent+'* package (estimate ₹'+lo+'–'+hi+' L).')};$$('.opt',est).forEach(function(g){g.onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('button',g).forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc()}});calc()}
+  /* faq */
+  $$('.fq button',root).forEach(function(b){b.onclick=function(){var q=b.parentNode,a=$('.an',q),on=q.classList.toggle('on');a.style.maxHeight=on?a.scrollHeight+'px':0}});
+  /* filters */
+  var ch=$('#chips',root);if(ch)ch.onclick=function(e){var c=e.target.closest('.chip');if(!c)return;$$('.chip',ch).forEach(function(x){x.classList.toggle('on',x===c)});$$('.mi',root).forEach(function(m){var s=c.dataset.k==='all'||m.dataset.k===c.dataset.k;m.classList.toggle('hide',!s);if(s){m.classList.remove('in');setTimeout(function(){m.classList.add('in')},30)}})};
+}
+
+/* lightbox (works for any masonry) */
+var LB=[],LI=0;
+function lbShow(){var it=LB[LI];$('#lbImg').src=it.src;$('#lbT').innerHTML=esc(it.t)+'<small>'+(LI+1)+' / '+LB.length+'</small>'}
+document.addEventListener('click',function(e){
+  var m=e.target.closest('.mi');if(m){LB=$$('.mi:not(.hide)').map(function(x){return{src:$('img',x).src.replace('w=700','w=1600'),t:$('span',x).lastChild.textContent}});LI=$$('.mi:not(.hide)').indexOf(m);lbShow();$('#lb').classList.add('on');return}
+  var v=e.target.closest('[data-vid]');if(v){var V=$('#vmV');V.innerHTML='<source src="'+MV(v.dataset.vid)+'" type="video/mp4"><source src="'+MV(v.dataset.vid,360)+'" type="video/mp4">';V.load();V.play().catch(function(){});$('#vmT').textContent=v.dataset.t||'';$('#vm').classList.add('on');return}
+  if(e.target.closest('[data-close]')||e.target.classList.contains('modal')){$$('.modal').forEach(function(x){x.classList.remove('on')});$('#vmV').pause()}
+});
+$('#lbP').onclick=function(e){e.stopPropagation();LI=(LI-1+LB.length)%LB.length;lbShow()};
+$('#lbN').onclick=function(e){e.stopPropagation();LI=(LI+1)%LB.length;lbShow()};
+var tx=0;$('#lb').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?$('#lbN'):$('#lbP')).click()});
+document.addEventListener('keydown',function(e){if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowRight')$('#lbN').click();if(e.key==='ArrowLeft')$('#lbP').click();if(e.key==='Escape')$('#lb').classList.remove('on')});
+
+/* scroll effects */
+window.addEventListener('scroll',function(){$('#appbar').classList.toggle('solid',scrollY>40);$('#toTop').classList.toggle('on',scrollY>700)},{passive:true});
+$('#toTop').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+
+/* splash */
+var splashDone=false;
+function hideSplash(){if(splashDone)return;splashDone=true;$('#splash').classList.add('hide');var h=$('#heroH');h&&h.classList.add('go')}
+setTimeout(hideSplash,1700);
+
+route();
+})();
+</script>
+</body>
+</html>

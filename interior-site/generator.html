@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Maker – Interior Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#0f0d0c;color:#f4efe9;padding:18px 14px 120px}
+.w{max-width:720px;margin:auto}
+h1{font-size:24px}h1 span{color:#c8a165}
+.sub{color:#a89f96;font-size:13px;margin:4px 0 18px}
+.card{background:#1a1715;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h3{font-size:14px;color:#c8a165;margin-bottom:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+label{font-size:12px;color:#a89f96;display:block}
+input,textarea{width:100%;margin-top:5px;background:#0f0d0c;border:1px solid rgba(255,255,255,.1);color:#fff;padding:11px;border-radius:12px;font-family:inherit;font-size:14px}
+input[type=color]{height:44px;padding:4px}
+input[type=file]{font-size:11px;padding:8px;margin-top:6px}
+.hint{font-size:11px;color:#7d746c;margin-top:4px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:rgba(15,13,12,.95);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08);padding:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{border:0;padding:12px 16px;border-radius:12px;font-family:inherit;font-weight:500;cursor:pointer;font-size:13px}
+.p{background:#c8a165;color:#111}.wa{background:#25d366;color:#fff}.gh{background:#2a2521;color:#fff}
+#out{word-break:break-all;font-size:12px;background:#0f0d0c;padding:12px;border-radius:12px;color:#c8a165;margin-top:10px;display:none}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#25d366;color:#fff;padding:10px 18px;border-radius:30px;font-size:13px;opacity:0;transition:.3s;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:520px){.g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🏠 Demo <span>Maker</span></h1>
+<p class="sub">Client ki details bharo → <b>Link banao</b> → WhatsApp pe bhej do. Website file ko kabhi edit karne ki zarurat nahi.</p>
+
+<div class="card"><h3>1. Business</h3><div class="g">
+  <label class="full">Business Name *<input id="name" placeholder="Royal Interiors"></label>
+  <label class="full">Tagline<input id="tagline" placeholder="Designing Spaces, Crafting Dreams"></label>
+  <label>City *<input id="city" placeholder="Jaipur"></label>
+  <label>Theme Color<input id="accent" type="color" value="#c8a165"></label>
+  <label>Mobile No *<input id="phone" inputmode="tel" placeholder="9876543210"></label>
+  <label>WhatsApp No<input id="whatsapp" inputmode="tel" placeholder="9876543210"><div class="hint">Khali = mobile no hi use hoga</div></label>
+  <label class="full">Email<input id="email" placeholder="hello@business.in"></label>
+  <label class="full">Office Address *<textarea id="address" rows="2"></textarea></label>
+  <label class="full">Working Hours<input id="hours" placeholder="Mon – Sat: 10:00 AM – 8:00 PM"></label>
+  <label>Instagram link<input id="instagram" placeholder="https://instagram.com/..."></label>
+  <label>Facebook link<input id="facebook" placeholder="https://facebook.com/..."></label>
+  <label class="full">YouTube link<input id="youtube" placeholder="https://youtube.com/@..."></label>
+</div></div>
+
+<div class="card"><h3>2. Google (GMB)</h3><div class="g">
+  <label class="full">Google Business Link<input id="gmbLink" placeholder="https://g.page/..."></label>
+  <label>Rating<input id="rating" type="number" step="0.1" max="5" placeholder="4.9"></label>
+  <label>Total Reviews<input id="reviewsCount" type="number" placeholder="236"></label>
+  <label>Experience (years)<input id="experience" type="number" placeholder="12"></label>
+  <label>Projects Done<input id="projects" type="number" placeholder="850"></label>
+  <label class="full">Reviews (har line me ek: Naam | Review | Stars)<textarea id="reviews" rows="4" placeholder="Priya Agarwal | Kitchen bahut sundar bana! | 5"></textarea><div class="hint">Khali chhodo to demo reviews dikhenge</div></label>
+</div></div>
+
+<div class="card"><h3>3. About & Photos</h3><div class="g">
+  <label>Owner Name<input id="ownerName" placeholder="Rahul Sharma"></label>
+  <label>Owner Designation<input id="ownerRole" placeholder="Founder & Principal Designer"></label>
+  <label class="full">About<textarea id="about" rows="4"></textarea></label>
+  <label class="full">Logo<input id="logo" placeholder="Image link (https://...)"><input type="file" accept="image/*" data-for="logo"></label>
+  <label class="full">Owner Photo<input id="ownerPhoto" placeholder="Image link (https://...)"><input type="file" accept="image/*" data-for="ownerPhoto"></label>
+  <label class="full">Office Photo<input id="officePhoto" placeholder="Image link (https://...)"><input type="file" accept="image/*" data-for="officePhoto"></label>
+  <p class="hint full">📌 Link wale demo ke liye photo ka <b>link</b> chahiye (GMB photo pe right-click → "Copy image address", ya imgbb.com pe upload karo). Gallery se photo choose karoge to woh sirf <b>"HTML Download"</b> me aayegi.</p>
+</div></div>
+
+<div class="card"><h3>4. Website URL</h3>
+  <label>Aapki hosted index.html ka link<input id="base" placeholder="https://yoursite.netlify.app/index.html"></label>
+  <div class="hint">Ek baar set karo, ye yaad rahega.</div>
+  <div id="out"></div>
+</div>
+</div>
+
+<div class="bar">
+  <button class="p" id="bLink">🔗 Link Banao</button>
+  <button class="gh" id="bOpen">👁 Preview</button>
+  <button class="wa" id="bSend">📤 Client ko bhejo</button>
+  <button class="gh" id="bDl">⬇ HTML Download</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var F=['name','tagline','city','accent','phone','whatsapp','email','address','gmbLink','rating','reviewsCount','experience','projects','ownerName','ownerRole','about','logo','ownerPhoto','officePhoto','hours','instagram','facebook','youtube'];
+var $=function(i){return document.getElementById(i)}, files={};
+var base=$('base'); base.value=localStorage.getItem('baseUrl')||location.href.replace(/generator\.html.*$/,'index.html');
+base.onchange=function(){localStorage.setItem('baseUrl',base.value)};
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
+
+/* photo gallery se choose -> chhota karke base64 (sirf download ke liye) */
+document.querySelectorAll('input[type=file]').forEach(function(inp){inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=inp.dataset.for==='logo'?300:1000,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);files[inp.dataset.for]=c.toDataURL(inp.dataset.for==='logo'?'image/png':'image/jpeg',.8);toast('Photo ready (Download ke liye)')};im.src=r.result};r.readAsDataURL(f)}});
+
+function data(withFiles){
+  var o={};F.forEach(function(k){var v=$(k).value.trim();if(v)o[k]=v});
+  ['rating','reviewsCount','experience','projects'].forEach(function(k){if(o[k])o[k]=+o[k]});
+  if(o.phone&&!o.whatsapp)o.whatsapp=o.phone;
+  if(o.whatsapp){var w=o.whatsapp.replace(/\D/g,'');if(w.length===10)w='91'+w;o.whatsapp=w}
+  if(o.accent==='#c8a165')delete o.accent;
+  var rv=$('reviews').value.trim();
+  if(rv)o.reviews=rv.split('\n').filter(Boolean).map(function(l){var p=l.split('|');return{n:(p[0]||'').trim(),t:(p[1]||'').trim(),r:+(p[2]||5)}});
+  if(withFiles)for(var k in files)o[k]=files[k];
+  return o;
+}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function link(){if(!$('name').value.trim()){toast('Business name daalo');return null}var u=base.value.split('?')[0]+'?d='+enc(data(false));var o=$('out');o.style.display='block';o.textContent=u;return u}
+
+$('bLink').onclick=function(){var u=link();if(!u)return;navigator.clipboard&&navigator.clipboard.writeText(u).then(function(){toast('Link copy ho gaya ✅')},function(){toast('Link ban gaya')})};
+$('bOpen').onclick=function(){var u=link();if(u)window.open(u,'_blank')};
+$('bSend').onclick=function(){var u=link();if(!u)return;var to=prompt('Client ka WhatsApp number (khali = khud choose karo):','')||'';to=to.replace(/\D/g,'');if(to.length===10)to='91'+to;
+  var msg='Namaste '+($('ownerName').value||'Sir')+' 🙏\n\nAapke business *'+$('name').value+'* ke liye humne ek demo website banayi hai. Ek baar zarur dekhiye 👇\n\n'+u+'\n\nPasand aaye to reply kijiye, isi ko aapke naam ke domain pe live kar denge.';
+  window.open('https://wa.me/'+to+'?text='+encodeURIComponent(msg),'_blank')};
+
+/* Puri website ek file me (details + photos andar) */
+$('bDl').onclick=function(){if(!$('name').value.trim())return toast('Business name daalo');
+  fetch(base.value.split('?')[0]).then(function(r){return r.text()}).then(function(h){
+    var o=data(true), inj='<script>window.__D='+JSON.stringify(o).replace(/</g,'\\u003c')+';<\/script>';
+    h=h.replace('<style>', inj.replace('window.__D=','window.__D=')+'\n<style>').replace('var C = window.CONFIG;','var C = window.CONFIG; if(window.__D){for(var _k in window.__D)C[_k]=window.__D[_k];}');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=$('name').value.trim().replace(/\W+/g,'-').toLowerCase()+'.html';a.click();toast('Download ho gaya ✅')
+  }).catch(function(){alert('index.html nahi mili. Website URL sahi daalo (dono files ek hi jagah host honi chahiye).')})};
+</script>
+</body>
+</html>
