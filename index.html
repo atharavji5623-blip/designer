@@ -497,7 +497,7 @@ footer .ic-btn{background:rgba(255,255,255,.1);color:#fff}
 <script>
 (function(){
 /* ---------- link (?d=) ki details CONFIG pe lagao ---------- */
-var C = window.CONFIG;
+var C = window.CONFIG; var DEF_REV = (C.reviews||[]).slice();
 try{
   var d = new URLSearchParams(location.search).get('d');
   if(d){ var o = JSON.parse(decodeURIComponent(escape(atob(d.replace(/-/g,'+').replace(/_/g,'/'))))); for(var k in o){ if(o[k]!==''&&o[k]!=null) C[k]=o[k]; } }
@@ -572,7 +572,8 @@ var initials=C.name.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,
 
 var tel='tel:+91'+String(C.phone).replace(/\D/g,'').slice(-10);
 var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.name+' '+C.address);
-var GL=C.gmbLink||maps;
+var GL=/^https?:\/\//i.test(C.gmbLink||'')?C.gmbLink:maps;
+C.reviews=(C.reviews||[]).filter(function(r){return r&&r.t&&String(r.t).trim()});if(!C.reviews.length)C.reviews=DEF_REV;
 function wa(t){return 'https://wa.me/'+String(C.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
 var WA_DEF=wa('Hello '+C.name+'! I visited your website and want to know more about your interior design services.');
 function links(root){

@@ -99,8 +99,10 @@ function data(withFiles){
   if(o.phone&&!o.whatsapp)o.whatsapp=o.phone;
   if(o.whatsapp){var w=o.whatsapp.replace(/\D/g,'');if(w.length===10)w='91'+w;o.whatsapp=w}
   if(o.accent==='#b8883f')delete o.accent;
+  if(o.gmbLink&&!/^https?:\/\//i.test(o.gmbLink)){toast('GMB link https:// se shuru hona chahiye — abhi Google Maps search lagega');delete o.gmbLink}
   var rv=$('reviews').value.trim();
-  if(rv)o.reviews=rv.split('\n').filter(Boolean).map(function(l){var p=l.split('|');return{n:(p[0]||'').trim(),t:(p[1]||'').trim(),r:+(p[2]||5)}});
+  if(rv)o.reviews=rv.split('\n').filter(Boolean).map(function(l){var p=l.split('|');return{n:(p[0]||'').trim(),t:(p[1]||'').trim(),r:+(p[2]||5)}}).filter(function(r){return r.t});
+  if(o.reviews&&!o.reviews.length)delete o.reviews;
   if(withFiles)for(var k in files)o[k]=files[k];
   return o;
 }
